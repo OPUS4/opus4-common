@@ -98,7 +98,7 @@ class Log extends Zend_Log
     /**
      * Returns a default logger.
      *
-     * @return parent
+     * @return Zend_Log
      * @throws Zend_Exception
      */
     public static function get()
@@ -111,7 +111,7 @@ class Log extends Zend_Log
     }
 
     /**
-     * @param parent $logger
+     * @param Zend_Log $logger
      */
     public static function set($logger)
     {
