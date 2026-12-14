@@ -38,6 +38,7 @@ use InvalidArgumentException;
 use Opus\Common\Date;
 use Opus\Common\Model\ModelException;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use Zend_Config;
 use Zend_Locale;
 
@@ -295,9 +296,8 @@ class DateTest extends TestCase
 
     /**
      * Test if setFromString() handles broken dates correctly.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testSetFromStringErrorHandling()
     {
         $invalidStrings = [

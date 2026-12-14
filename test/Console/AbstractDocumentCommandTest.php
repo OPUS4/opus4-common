@@ -35,6 +35,7 @@ namespace OpusTest\Common\Console;
 use InvalidArgumentException;
 use Opus\Common\Console\AbstractDocumentCommand;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -72,9 +73,7 @@ class AbstractDocumentCommandTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider argumentsProvider
-     */
+    #[DataProvider('argumentsProvider')]
     public function testDocumentRangeArguments(
         mixed $argStartId,
         mixed $argEndId,
@@ -85,7 +84,8 @@ class AbstractDocumentCommandTest extends TestCase
     ) {
         $commandClass = AbstractDocumentCommand::class;
 
-        $stub = $this->getMockForAbstractClass($commandClass);
+        $stub = new class extends AbstractDocumentCommand {
+        };
         $stub->setName('test');
 
         $tester = new CommandTester($stub);
@@ -96,17 +96,10 @@ class AbstractDocumentCommandTest extends TestCase
 
         $ref = new ReflectionClass($commandClass);
 
-        $refStartId = $ref->getProperty('startId');
-        $refStartId->setAccessible(true);
-
-        $refEndId = $ref->getProperty('endId');
-        $refEndId->setAccessible(true);
-
+        $refStartId        = $ref->getProperty('startId');
+        $refEndId          = $ref->getProperty('endId');
         $refSingleDocument = $ref->getProperty('singleDocument');
-        $refSingleDocument->setAccessible(true);
-
-        $refAllDocuments = $ref->getProperty('allDocuments');
-        $refAllDocuments->setAccessible(true);
+        $refAllDocuments   = $ref->getProperty('allDocuments');
 
         $this->assertEquals($startId, $refStartId->getValue($stub));
         $this->assertEquals($endId, $refEndId->getValue($stub));
@@ -132,19 +125,18 @@ class AbstractDocumentCommandTest extends TestCase
      * @param int    $argStartId
      * @param int    $argEndId
      * @param string $message
-     * @dataProvider invalidArgumentProvider
      */
+    #[DataProvider('invalidArgumentProvider')]
     public function testInvalidArguments($argStartId, $argEndId, $message)
     {
-        $commandClass = AbstractDocumentCommand::class;
-
-        $stub = $this->getMockForAbstractClass($commandClass);
+        $stub = new class extends AbstractDocumentCommand {
+        };
         $stub->setName('test');
 
         $tester = new CommandTester($stub);
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
 
         $tester->execute([
             AbstractDocumentCommand::ARGUMENT_START_ID => $argStartId,

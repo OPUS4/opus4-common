@@ -44,7 +44,8 @@ class BaseProgressOutputTest extends TestCase
     {
         $output = new NullOutput();
 
-        $progress = $this->getMockForAbstractClass(AbstractProgressOutput::class, [$output, 100]);
+        $progress = new class ($output, 100) extends AbstractProgressOutput {
+        };
 
         $progress->start();
         sleep(2);

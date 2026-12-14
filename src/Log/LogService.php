@@ -505,10 +505,8 @@ class LogService
     public function convertPriorityFromString($priorityName)
     {
         $zendLogRefl = new ReflectionClass('Zend_Log');
-        $priority    = $zendLogRefl->getConstant(strtoupper($priorityName));
-
-        if ($priority !== false) {
-            return $priority;
+        if ($zendLogRefl->hasConstant(strtoupper($priorityName))) {
+            return $zendLogRefl->getConstant(strtoupper($priorityName));
         } else {
             return null;
         }

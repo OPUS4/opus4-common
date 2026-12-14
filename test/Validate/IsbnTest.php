@@ -33,6 +33,7 @@ namespace OpusTest\Common\Validate;
 
 use Opus\Common\Validate\Isbn;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Test cases for class Opus_Validate_Isbn.
@@ -89,8 +90,8 @@ class IsbnTest extends TestCase
      * Test validation of correct arguments.
      *
      * @param mixed $arg Value to check given by the data provider.
-     * @dataProvider validDataProvider
      */
+    #[DataProvider('validDataProvider')]
     public function testValidArguments($arg)
     {
         $validator = new Isbn();
@@ -111,8 +112,8 @@ class IsbnTest extends TestCase
      *
      * @param mixed  $arg Invalid value to check given by the data provider.
      * @param string $msg Error message.
-     * @dataProvider invalidDataProvider
      */
+    #[DataProvider('invalidDataProvider')]
     public function testInvalidArguments($arg, $msg)
     {
         $validator = new Isbn();

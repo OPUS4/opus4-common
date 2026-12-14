@@ -33,6 +33,7 @@ namespace OpusTest\Common\Validate;
 
 use Opus\Common\Validate\ReviewType;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Test cases for class Opus_Validate_ReviewType.
@@ -73,8 +74,8 @@ class ReviewTypeTest extends TestCase
      * Test validation of correct arguments.
      *
      * @param string $arg Argument value to validate.
-     * @dataProvider validDataProvider
      */
+    #[DataProvider('validDataProvider')]
     public function testValidArguments($arg)
     {
         $validator = new ReviewType();
@@ -85,8 +86,8 @@ class ReviewTypeTest extends TestCase
      * Test validation of incorrect arguments.
      *
      * @param string $arg Argument value to validate.
-     * @dataProvider invalidDataProvider
      */
+    #[DataProvider('invalidDataProvider')]
     public function testInvalidArguments($arg)
     {
         $validator = new ReviewType();

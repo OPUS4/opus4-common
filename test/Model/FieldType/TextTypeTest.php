@@ -33,6 +33,7 @@ namespace OpusTest\Common\Model\FieldType;
 
 use Opus\Common\Model\FieldType\TextType;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 class TextTypeTest extends TestCase
 {
@@ -58,9 +59,7 @@ class TextTypeTest extends TestCase
         $this->assertEquals('TextType', $textType->getName());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRobustnessOfSetOptions()
     {
         $textType = new TextType();
