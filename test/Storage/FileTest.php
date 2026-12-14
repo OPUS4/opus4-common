@@ -37,6 +37,7 @@ use Opus\Common\Storage\FileNotFoundException;
 use Opus\Common\Storage\StorageException;
 use Opus\Common\Util\File as FileUtil;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Zend_Config;
 
 use function dirname;
@@ -252,8 +253,8 @@ class FileTest extends TestCase
      *
      * @param string $fileName
      * @param string $mimeType
-     * @dataProvider fileExtensionMimeTypeProvider
      */
+    #[DataProvider('fileExtensionMimeTypeProvider')]
     public function testGetFileMimeTypeFromExtension($fileName, $mimeType)
     {
         $storage = new File($this->destPath, 'subdir6');

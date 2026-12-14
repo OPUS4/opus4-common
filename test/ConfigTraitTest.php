@@ -49,7 +49,9 @@ class ConfigTraitTest extends TestCase
 
     public function testGetConfig()
     {
-        $mock = $this->getMockForTrait(ConfigTrait::class);
+        $mock = new class {
+            use ConfigTrait;
+        };
 
         $config = $mock->getConfig();
 
@@ -58,7 +60,9 @@ class ConfigTraitTest extends TestCase
 
     public function testSetConfig()
     {
-        $mock = $this->getMockForTrait(ConfigTrait::class);
+        $mock = new class {
+            use ConfigTrait;
+        };
 
         $newConfig = new Zend_Config([]);
 

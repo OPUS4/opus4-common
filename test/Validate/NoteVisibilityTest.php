@@ -33,6 +33,7 @@ namespace OpusTest\Common\Validate;
 
 use Opus\Common\Validate\NoteVisibility;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Test cases for class Opus_Validate_NoteVisibility.
@@ -72,8 +73,8 @@ class NoteVisibilityTest extends TestCase
      * Test validation of correct arguments.
      *
      * @param mixed $arg Value for validation.
-     * @dataProvider validDataProvider
      */
+    #[DataProvider('validDataProvider')]
     public function testValidArguments($arg)
     {
         $validator = new NoteVisibility();
@@ -84,8 +85,8 @@ class NoteVisibilityTest extends TestCase
      * Test validation of incorrect arguments.
      *
      * @param mixed $arg Value for validation.
-     * @dataProvider invalidDataProvider
      */
+    #[DataProvider('invalidDataProvider')]
     public function testInvalidArguments($arg)
     {
         $validator = new NoteVisibility();

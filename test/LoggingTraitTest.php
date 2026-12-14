@@ -51,14 +51,18 @@ class LoggingTraitTest extends TestCase
 
     public function testGetLogger()
     {
-        $mock = $this->getMockForTrait(LoggingTrait::class);
+        $mock = new class {
+            use LoggingTrait;
+        };
 
         $this->assertSame($this->logger, $mock->getLogger());
     }
 
     public function testSetLogger()
     {
-        $mock = $this->getMockForTrait(LoggingTrait::class);
+        $mock = new class {
+            use LoggingTrait;
+        };
 
         $newLog = new Zend_Log();
 

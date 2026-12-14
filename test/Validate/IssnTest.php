@@ -33,6 +33,7 @@ namespace OpusTest\Common\Validate;
 
 use Opus\Common\Validate\Issn;
 use OpusTest\Common\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Unit tests for Opus\Validate\Issn.
@@ -97,8 +98,8 @@ class IssnTest extends TestCase
      * @param string $arg
      * @covers ::isValid
      * @covers ::calculateCheckDigit
-     * @dataProvider validIssnProvider
      */
+    #[DataProvider('validIssnProvider')]
     public function testValidArguments($arg)
     {
         $validator = new Issn();
@@ -113,6 +114,7 @@ class IssnTest extends TestCase
      * @covers ::calculateCheckDigit
      * @dataProvider invalidIssnProvider
      */
+    #[DataProvider('invalidIssnProvider')]
     public function testInvalidArguments($arg)
     {
         $validator = new Issn();
@@ -127,8 +129,8 @@ class IssnTest extends TestCase
      * @param string $msg
      * @covers ::isValid
      * @covers ::calculateCheckDigit
-     * @dataProvider MessageIssnProvider
      */
+    #[DataProvider('messageIssnProvider')]
     public function testErrorMessageForm($arg, $err, $msg)
     {
         $validator = new Issn();

@@ -94,9 +94,7 @@ class LogServiceTest extends TestCase
         $singleton  = LogService::getInstance();
         $reflection = new ReflectionClass($singleton);
         $instance   = $reflection->getProperty('instance');
-        $instance->setAccessible(true);
         $instance->setValue(null, null);
-        $instance->setAccessible(false);
 
         $this->removeFolder($this->tempFolder);
 
@@ -365,8 +363,7 @@ class LogServiceTest extends TestCase
         $reflection = new ReflectionClass($logService);
 
         $createLogger = $reflection->getMethod('createLogger');
-        $createLogger->setAccessible(true);
-        $logger = $createLogger->invokeArgs($logService, ['%message% ID %runId%', Zend_Log::INFO, $logFile]);
+        $logger       = $createLogger->invokeArgs($logService, ['%message% ID %runId%', Zend_Log::INFO, $logFile]);
 
         $this->assertNotNull($logger);
 
