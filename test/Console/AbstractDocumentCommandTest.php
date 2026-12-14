@@ -136,7 +136,7 @@ class AbstractDocumentCommandTest extends TestCase
         $tester = new CommandTester($stub);
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessageIsOrContains($message);
+        $this->expectExceptionMessage($message);
 
         $tester->execute([
             AbstractDocumentCommand::ARGUMENT_START_ID => $argStartId,
